@@ -1,0 +1,38 @@
+@page "{id:int}"
+@model BookManagementSystem.Pages.Books.DetailsModel
+@{
+    ViewData["Title"] = "Book Details";
+}
+
+<div class="card shadow-sm mx-auto" style="max-width: 680px;">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+        <h1 class="h4 mb-0">@Model.Book.Title</h1>
+        <span class="badge text-bg-secondary">@Model.Book.Genre</span>
+    </div>
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-4">Author</dt>
+            <dd class="col-sm-8">@Model.Book.Author</dd>
+
+            <dt class="col-sm-4">ISBN</dt>
+            <dd class="col-sm-8">@(string.IsNullOrWhiteSpace(Model.Book.ISBN) ? "—" : Model.Book.ISBN)</dd>
+
+            <dt class="col-sm-4">Publication Year</dt>
+            <dd class="col-sm-8">@(Model.Book.PublicationYear?.ToString() ?? "—")</dd>
+
+            <dt class="col-sm-4">Price</dt>
+            <dd class="col-sm-8">@Model.Book.Price.ToString("C")</dd>
+
+            <dt class="col-sm-4">Stock Quantity</dt>
+            <dd class="col-sm-8">@Model.Book.StockQuantity</dd>
+
+            <dt class="col-sm-4">Added On (UTC)</dt>
+            <dd class="col-sm-8">@Model.Book.CreatedAt.ToString("yyyy-MM-dd HH:mm")</dd>
+        </dl>
+    </div>
+    <div class="card-footer bg-white d-flex gap-2">
+        <a asp-page="./Edit" asp-route-id="@Model.Book.Id" class="btn btn-primary">Edit</a>
+        <a asp-page="./Delete" asp-route-id="@Model.Book.Id" class="btn btn-outline-danger">Delete</a>
+        <a asp-page="./Index" class="btn btn-outline-secondary ms-auto">Back to List</a>
+    </div>
+</div>
